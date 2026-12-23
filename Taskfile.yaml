@@ -36,13 +36,9 @@ tasks:
     generates:
       - components/**/*.go
       - views/**/*.go
-      - style/output.css
     sources:
       - components/**/*.templ
       - views/**/*.templ
-      - style/tailwind.config.js
-      - style/input.css
     cmds:
-      - NODE_PATH=$(npm root -g) tailwindcss -i style/input.css -o style/output.css
       - templ generate
       - go generate ./...

@@ -4,12 +4,12 @@ import "time"
 
 templ RepoContainer(repos []GitHubRepo) {
 	if len(repos) == 0 {
-		<div class="border border-line p-6" role="status">
-			<p class="text-[10px] tracking-[0.22em] text-dim">NO REPOSITORIES</p>
-			<p class="mt-2 text-sm text-muted">GitHub returned no repositories.</p>
+		<div role="status">
+			<p>NO REPOSITORIES</p>
+			<p>GitHub returned no repositories.</p>
 		</div>
 	} else {
-		<div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+		<div>
 			for i, repo := range repos {
 				@RepoCard(repo, i+1)
 			}

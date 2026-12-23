@@ -7,7 +7,6 @@
 [![Build](https://img.shields.io/github/actions/workflow/status/0xViva/0xViva.dev/deploy.yaml?branch=master&label=build&logo=github)](https://github.com/0xViva/0xViva.dev/actions/workflows/deploy.yaml)
 [![Go](https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white)](https://go.dev)
 [![templ](https://img.shields.io/badge/templ-v0.3.1100-ff6b35)](https://templ.guide)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![License](https://img.shields.io/badge/license-MIT-22c55e)](https://opensource.org/licenses/MIT)
 [![Live](https://img.shields.io/badge/live-0xviva.dev-8b5cf6?logo=firefox&logoColor=white)](https://0xviva.dev)
 
@@ -33,13 +32,11 @@ A terminal-inspired homepage for **August Justinus Gran**, built with Go and ser
 ![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
 ![Echo](https://img.shields.io/badge/Echo-00ADD8?style=for-the-badge&logo=go&logoColor=white)
 ![templ](https://img.shields.io/badge/templ-ff6b35?style=for-the-badge&logo=go&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 ![HTMX](https://img.shields.io/badge/HTMX-3366CC?style=for-the-badge&logo=htmx&logoColor=white)
 ![Podman](https://img.shields.io/badge/Podman-892CA0?style=for-the-badge&logo=podman&logoColor=white)
 
 ## 🚀 Quick Start
 
-> **Prerequisites:** Go 1.26+, [Task](https://taskfile.dev), [templ](https://templ.guide), [Tailwind CSS v4](https://tailwindcss.com), and [Air](https://github.com/air-verse/air).
 
 ```sh
 # 1. Clone the repo

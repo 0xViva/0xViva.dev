@@ -1,0 +1,55 @@
+package components
+
+import (
+	"strconv"
+
+	"github.com/0xViva/0xViva.dev/ui"
+)
+
+templ TerminalCommits(repos []GitHubRepo) {
+	if len(repos) == 0 {
+		<p class="muted">no recent commits.</p>
+	} else {
+		<div class="terminal-feed">
+			for _, repo := range repos {
+				{{ isPrivate := repo.Visibility == "private" }}
+				<div class="repo-entry">
+					<p class="repo-line">
+						<a href={ templ.SafeURL(repo.HTMLURL) } target="_blank" rel="noopener noreferrer">{ repo.Owner.Login }/{ repo.Name }</a>
+						if repo.Language != "" {
+							<span class="repo-meta"> · <span class="string">{ repo.Language }</span></span>
+						}
+						if isPrivate {
+							<span class="repo-meta"> · private</span>
+						}
+						<span class="repo-meta"> · { ui.TimeAgo(repo.UpdatedAt) }</span>
+					</p>
+					if len(repo.Commits) == 0 {
+						<p class="commit-empty">no recent commits</p>
+					} else {
+						<ul class="commit-list">
+							for i, commit := range repo.Commits {
+								if i < 3 {
+									<li>
+										<a class="sha" href={ templ.SafeURL(commit.HTMLURL) } target="_blank" rel="noopener noreferrer">{ ui.ShortSHA(commit.SHA) }</a>
+										if isPrivate {
+											<span class="commit-msg" title={ commit.Message }>private commit</span>
+										} else {
+											<span class="commit-msg" title={ commit.Message }>{ ui.CommitMessage(commit.Message) }</span>
+										}
+										<span class="adds">+{ strconv.Itoa(commit.Additions) }</span>
+										<span class="dels">-{ strconv.Itoa(commit.Deletions) }</span>
+									</li>
+								}
+							}
+						</ul>
+					}
+				</div>
+			}
+		</div>
+	}
+}
+
+templ TerminalCommitsError() {
+	<p class="term-error">cat: commits.html: github did not respond (check token, rate limit, or network)</p>
+}

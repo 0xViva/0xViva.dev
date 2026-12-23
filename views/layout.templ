@@ -2,35 +2,39 @@ package views
 
 import "github.com/0xViva/0xViva.dev/components"
 
-templ Layout(title string, name string, cssVersion string) {
+templ Layout(title string, name string, cssVersion string, htmlSize string) {
 	<!DOCTYPE html>
 	<html lang="en">
 		<head>
 			<meta charset="UTF-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-			<meta name="color-scheme" content="dark"/>
-			<meta name="theme-color" content="#04070a"/>
 			<meta name="description" content="August J. Gran. Software developer. Recent GitHub commits."/>
 			<link rel="icon" href="/assets/svg/favicon.svg" type="image/svg+xml"/>
-			<link rel="stylesheet" href={ "/style/output.css?v=" + cssVersion }/>
+			<link rel="stylesheet" href={ "/style/input.css?v=" + cssVersion }/>
 			<script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
 			<script src="/assets/js/hud.js" defer></script>
 			<title>{ title }</title>
 		</head>
-		<body class="min-h-screen bg-void text-fg" hx-boost="true">
-			<div aria-hidden="true" class="tech-grid pointer-events-none fixed inset-0 z-0"></div>
-			<div aria-hidden="true" class="glow-cyan pointer-events-none fixed inset-0 z-0"></div>
-			<div aria-hidden="true" class="glow-acid pointer-events-none fixed inset-0 z-0"></div>
-			<div aria-hidden="true" class="vignette pointer-events-none fixed inset-0 z-0"></div>
-			<div aria-hidden="true" class="pointer-glow pointer-events-none fixed inset-0 z-0"></div>
-			<div aria-hidden="true" class="scanlines pointer-events-none fixed inset-0 z-0"></div>
-			<div aria-hidden="true" class="noise pointer-events-none fixed inset-0 z-0"></div>
-			<div class="relative z-10 flex min-h-screen flex-col">
-				@components.Header(name)
-				<main id="content" class="flex-1">
-					{ children... }
-				</main>
-				@components.Footer()
+		<body hx-boost="true">
+			<h1 class="prompt"><span class="prompt-user">ajg@0xviva.dev</span><span class="prompt-path">:~</span><span class="prompt-sym">$</span> cat ./index.html</h1>
+			<div>@components.Tag("<html>")</div>
+			<div>{ "\u00a0\u00a0" }@components.Tag("<head>")</div>
+			<div>{ "\u00a0\u00a0\u00a0\u00a0" }@components.Tag("<font>")<a href="https://openmono.com/" target="_blank" rel="noopener noreferrer">OpenMono.com</a>@components.Tag("</font>")</div>
+			<div>{ "\u00a0\u00a0" }@components.Tag("</head>")</div>
+			<div>{ "\u00a0\u00a0" }@components.Tag("<body>")</div>
+			@components.Header()
+			<main id="content">
+				{ "\u00a0\u00a0\u00a0\u00a0" }@components.Tag("<main>")
+				{ children... }
+				{ "\u00a0\u00a0\u00a0\u00a0" }@components.Tag("</main>")
+			</main>
+			@components.Footer()
+			<div>{ "\u00a0\u00a0" }@components.Tag("</body>")</div>
+			<div>@components.Tag("</html>")</div>
+			<div class="filesize">{ htmlSize }</div>
+			<p class="prompt"><span class="prompt-user">ajg@0xviva.dev</span><span class="prompt-path">:~</span><span class="prompt-sym">$</span> cat commits.html</p>
+			<div id="commits" class="terminal-output" hx-get="/commits.html" hx-trigger="load" hx-target="#commits" hx-swap="innerHTML">
+				<p class="muted">reading commits.html...</p>
 			</div>
 		</body>
 	</html>

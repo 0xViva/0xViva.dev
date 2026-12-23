@@ -1,0 +1,15 @@
+package components
+
+import "strings"
+
+func splitTag(tag string) (prefix, name, suffix string) {
+	if strings.HasPrefix(tag, "</") {
+		return "</", tag[2 : len(tag)-1], ">"
+	}
+	return "<", tag[1 : len(tag)-1], ">"
+}
+
+templ Tag(tag string) {
+	{{ prefix, name, suffix := splitTag(tag) }}
+	<span class="punct">{ prefix }</span><span class="tag">{ name }</span><span class="punct">{ suffix }</span>
+}

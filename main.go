@@ -1,6 +1,8 @@
 package main
 
 import (
+	"bytes"
+	"fmt"
 	"github.com/0xViva/0xViva.dev/components"
 	"github.com/0xViva/0xViva.dev/github"
 	"github.com/0xViva/0xViva.dev/views"
@@ -37,14 +39,26 @@ func main() {
 
 	e.GET("/", homeView)
 	e.GET("/browse-repos", browseRepos)
+	e.GET("/commits.html", commitsView)
 	e.Logger.Fatal(e.Start(":8080"))
 }
 
 func homeView(c echo.Context) error {
 	name := "August Justinus Gran"
 	title := titleForHost(requestHost(c))
-	return render(c, views.Home(title, name, cssVersion))
-
+	size := "0.0 KB"
+	for i := 0; i < 3; i++ {
+		var buf bytes.Buffer
+		if err := views.Home(title, name, cssVersion, size).Render(c.Request().Context(), &buf); err != nil {
+			return err
+		}
+		next := fmt.Sprintf("%.1f KB", float64(buf.Len())/1024)
+		if next == size {
+			return render(c, views.Home(title, name, cssVersion, size))
+		}
+		size = next
+	}
+	return render(c, views.Home(title, name, cssVersion, size))
 }
 
 // requestHost prefers X-Forwarded-Host (when behind a proxy) and falls back to Host.
@@ -85,6 +99,15 @@ func browseRepos(c echo.Context) error {
 		return render(c, components.RepoError())
 	}
 	return render(c, components.RepoContainer(repos))
+}
+
+func commitsView(c echo.Context) error {
+	repos, err := github.GetLatestRepos(githubTokens)
+	if err != nil {
+		c.Logger().Errorf("Failed to fetch GitHub repos: %v", err)
+		return render(c, components.TerminalCommitsError())
+	}
+	return render(c, components.TerminalCommits(repos))
 }
 
 func render(ctx echo.Context, cmp templ.Component) error {

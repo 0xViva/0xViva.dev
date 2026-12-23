@@ -9,7 +9,7 @@ package views
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-func Home(title string, name string, cssVersion string) templ.Component {
+func Home(title string, name string, cssVersion string, htmlSize string) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -38,201 +38,117 @@ func Home(title string, name string, cssVersion string) templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section class=\"mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pt-14 lg:px-8 lg:pb-16 lg:pt-20\"><div class=\"flex flex-col border border-line bg-panel/80\"><div class=\"flex shrink-0 items-center justify-between gap-3 border-b border-line px-3 py-2 sm:px-4\"><div class=\"flex min-w-0 items-center gap-3\"><div class=\"flex shrink-0 gap-1.5\" aria-hidden=\"true\"><span class=\"size-2 rounded-full bg-magenta/80\"></span> <span class=\"size-2 rounded-full bg-amber/80\"></span> <span class=\"size-2 rounded-full bg-acid/80\"></span></div><p class=\"truncate text-[10px] tracking-[0.12em] text-dim\">ajg@0xviva.dev</p></div><span class=\"shrink-0 text-[10px] uppercase tracking-[0.16em] text-dim\">bash</span></div><div class=\"hero-body flex flex-col p-4 sm:p-6 lg:p-8\"><p class=\"text-xs sm:text-sm\">")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = terminalPrompt("whoami").Render(ctx, templ_7745c5c3_Buffer)
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</p><h1 class=\"mt-3\"><span class=\"sr-only\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<h1><span class=\"punct\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var3 string
-			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(name)
+			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs("<")
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 23, Col: 34}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 5, Col: 31}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</span> <span aria-hidden=\"true\" class=\"hero-name block uppercase leading-[0.88] tracking-[-0.06em] text-fg\"><span class=\"block\">AUGUST</span> <span class=\"block\">JUSTINUS GRAN</span></span></h1><p class=\"mt-6 text-xs sm:text-sm\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</span><span class=\"tag\">h1</span><span class=\"punct\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = terminalPrompt("cat ./README.md").Render(ctx, templ_7745c5c3_Buffer)
+			var templ_7745c5c3_Var4 string
+			templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(">")
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 5, Col: 92}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</p><div class=\"mt-3 max-w-[60ch] space-y-3 text-sm leading-relaxed text-muted\"><p>I like to build software that is small in size and runs really fast on all kinds of hardware, locally and in the cloud.</p><p>I've enjoyed C#, Python, Rust, Go, TypeScript, and Java. I've concluded that all programming is good.</p><p>I care about my tools and working efficiently with keyboards on modern terminals. Performance matters, always.</p><p>Currently working on software for Norwegian IT companies and myself.</p></div><div class=\"mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap\"><a href=\"https://github.com/0xViva\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cut cut-primary inline-flex items-center justify-center gap-2.5 px-4 py-2.5 text-[11px] tracking-[0.12em] text-void transition-colors sm:justify-start\"><img src=\"/assets/svg/github.svg\" alt=\"\" aria-hidden=\"true\" class=\"size-4\"> <span>GitHub</span></a> <a href=\"https://www.linkedin.com/in/august-justinus-gran\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cut cut-outline group inline-flex items-center justify-center gap-2.5 px-4 py-2.5 text-[11px] tracking-[0.12em] text-fg transition-colors hover:text-cyan sm:justify-start\"><img src=\"/assets/svg/linkedin.svg\" alt=\"\" aria-hidden=\"true\" class=\"size-4 invert opacity-70 transition-opacity group-hover:opacity-100\"> <span>LinkedIn</span></a> <a href=\"https://teknologipunktet.no\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"cut cut-outline group inline-flex items-center justify-center gap-2.5 px-4 py-2.5 text-[11px] tracking-[0.12em] text-fg transition-colors hover:text-cyan sm:justify-start\"><img src=\"/assets/png/teknologipunktet-logo.png\" alt=\"\" class=\"h-4 w-auto grayscale transition group-hover:grayscale-0\"> <span>teknologipunktet.no</span></a> <a href=\"mailto:0xViva@proton.me\" class=\"cut cut-ghost group inline-flex items-center justify-center gap-2.5 px-4 py-2.5 text-[11px] tracking-[0.12em] text-muted transition-colors hover:text-fg sm:justify-start\"><img src=\"/assets/svg/email.svg\" alt=\"\" aria-hidden=\"true\" class=\"size-4 invert opacity-70 transition-opacity group-hover:opacity-100\"> <span>Email</span></a></div><p class=\"mt-7 text-sm\" aria-hidden=\"true\">")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = terminalPrompt("").Render(ctx, templ_7745c5c3_Buffer)
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<span class=\"cursor-block\"></span></p></div></div></section>")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = cliTicker().Render(ctx, templ_7745c5c3_Buffer)
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<section id=\"commits\" class=\"scroll-mt-20 border-t border-line bg-ink/20\"><div class=\"mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16\"><div class=\"flex flex-wrap items-end justify-between gap-4\"><div><p class=\"text-[10px] tracking-[0.18em] text-dim\">github.com/0xViva</p><h2 class=\"mt-2 text-2xl uppercase tracking-[0.08em] text-fg sm:text-3xl\">COMMIT FEED</h2></div><span class=\"inline-flex items-center gap-1.5 border border-acid/30 px-2 py-1 text-[9px] tracking-[0.2em] text-acid\"><span class=\"led\" aria-hidden=\"true\"></span>live</span></div><hr class=\"mt-5 h-px w-full border-0 bg-line\"><p class=\"mt-5 max-w-2xl text-sm leading-relaxed text-muted\">Recent repositories and commits from GitHub.</p><div id=\"repos\" class=\"mt-8\" hx-get=\"/browse-repos\" hx-trigger=\"load\" hx-target=\"#repos\"><div class=\"border border-line p-6\" role=\"status\" aria-live=\"polite\"><div class=\"flex items-center gap-2.5\"><span class=\"led\" aria-hidden=\"true\"></span><p class=\"text-[10px] tracking-[0.22em] text-muted\">Loading commits...</p></div><div class=\"load-bar mt-4 h-1 w-full overflow-hidden bg-line\" aria-hidden=\"true\"></div><noscript><p class=\"mt-4 text-xs text-muted\">JavaScript is off. <a href=\"/browse-repos\" class=\"text-acid underline underline-offset-4\">Open the commit feed directly</a>.</p></noscript></div></div></div></section>")
-			if templ_7745c5c3_Err != nil {
-				return templ_7745c5c3_Err
-			}
-			return nil
-		})
-		templ_7745c5c3_Err = Layout(title, name, cssVersion).Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		return nil
-	})
-}
-
-func terminalPrompt(command string) templ.Component {
-	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
-		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
-		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
-			return templ_7745c5c3_CtxErr
-		}
-		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
-		if !templ_7745c5c3_IsBuffer {
-			defer func() {
-				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
-				if templ_7745c5c3_Err == nil {
-					templ_7745c5c3_Err = templ_7745c5c3_BufErr
-				}
-			}()
-		}
-		ctx = templ.InitializeContext(ctx)
-		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "<span class=\"text-acid\">ajg@0xviva.dev</span><span class=\"text-dim\">:</span><span class=\"text-cyan\">~</span><span class=\"text-dim\">$</span> ")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		if command != "" {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "<span class=\"text-fg\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</span>Hi, I am August Justinus Gran and this is my website.<span class=\"punct\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var5 string
-			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(command)
+			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs("</")
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 134, Col: 34}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 5, Col: 180}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</span>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</span><span class=\"tag\">h1</span><span class=\"punct\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-		}
-		return nil
-	})
-}
-
-func cliTicker() templ.Component {
-	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
-		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
-		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
-			return templ_7745c5c3_CtxErr
-		}
-		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
-		if !templ_7745c5c3_IsBuffer {
-			defer func() {
-				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
-				if templ_7745c5c3_Err == nil {
-					templ_7745c5c3_Err = templ_7745c5c3_BufErr
-				}
-			}()
-		}
-		ctx = templ.InitializeContext(ctx)
-		ctx = templ.ClearChildren(ctx)
-		commands := []string{"grep", "rg", "sed", "awk", "find", "xargs", "jq", "curl", "ssh", "rsync", "tmux", "vim", "fzf", "git", "tar", "ps", "htop", "lsof", "ss", "dig", "strace", "systemctl", "journalctl", "man"}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<div class=\"ticker border-y border-line bg-ink/60\"><p class=\"sr-only\">Linux and CLI commands: grep, rg, sed, awk, find, xargs, jq, curl, ssh, rsync, tmux, vim, fzf, git, tar, ps, htop, lsof, ss, dig, strace, systemctl, journalctl, man.</p><div class=\"ticker-track flex w-max py-3\" aria-hidden=\"true\">")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = commandGroup(commands).Render(ctx, templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = commandGroup(commands).Render(ctx, templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "</div></div>")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		return nil
-	})
-}
-
-func commandGroup(commands []string) templ.Component {
-	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
-		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
-		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
-			return templ_7745c5c3_CtxErr
-		}
-		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
-		if !templ_7745c5c3_IsBuffer {
-			defer func() {
-				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
-				if templ_7745c5c3_Err == nil {
-					templ_7745c5c3_Err = templ_7745c5c3_BufErr
-				}
-			}()
-		}
-		ctx = templ.InitializeContext(ctx)
-		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "<div class=\"flex shrink-0 items-center gap-6 pr-6\">")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		for _, command := range commands {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 13, "<span class=\"text-[10px] tracking-[0.12em] text-muted\">")
+			var templ_7745c5c3_Var6 string
+			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(">")
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 5, Col: 241}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</span></h1><p><span class=\"punct\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var7 string
+			templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinStringErrs("<")
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 6, Col: 30}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</span><span class=\"tag\">p</span><span class=\"punct\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var8 string
-			templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(command)
+			templ_7745c5c3_Var8, templ_7745c5c3_Err = templ.JoinStringErrs(">")
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 152, Col: 67}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 6, Col: 90}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 14, "</span> <span aria-hidden=\"true\" class=\"text-acid/40\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</span>I like to build software that is small in size and runs really fast on all kinds of hardware, locally and in the cloud.</p><p>I've enjoyed C#, Python, Rust, Go, TypeScript and Java. Programming and computers is just loads of fun!</p><p>I care about my tools and working efficiently with keyboards on modern terminals. Performance matters, always.</p><p>Currently working on software for Norwegian IT companies and myself. Trying to build software products and relations in my own company at <a href=\"https://teknologipunktet.no/\" target=\"_blank\" rel=\"noopener noreferrer\">teknologipunktet.no</a><span class=\"punct\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var9 string
-			templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs("//")
+			templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs("</")
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 153, Col: 55}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 9, Col: 273}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 15, "</span>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</span><span class=\"tag\">p</span><span class=\"punct\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 16, "</div>")
+			var templ_7745c5c3_Var10 string
+			templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(">")
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 9, Col: 333}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "</span></p>")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			return nil
+		})
+		templ_7745c5c3_Err = Layout(title, name, cssVersion, htmlSize).Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

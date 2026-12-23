@@ -3,7 +3,6 @@ tmp_dir = "./tmp"
 
 [build]
   cmd = """
-    NODE_PATH=$(npm root -g) tailwindcss -i style/input.css -o style/output.css &&
     templ generate &&
     go build -o ./tmp/main .
   """
