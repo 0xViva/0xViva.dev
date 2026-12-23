@@ -7,15 +7,25 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: "OpenMono";
+    src: url("/assets/fonts/OpenMono-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-stretch: 100%;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     color-scheme: light;
     --paper: #f6f0df;
     --ink: #2a251e;
     --punct: #a38f6d;
-    --tag: #b0471f;
+    --tag: #905;
+    --accent: #b0471f;
     --string: #7a4b8c;
     --term: #2f6b63;
-    --user: #35508a;
+    --user: #182a52;
     --link: #0000ee;
     --visited: #551a8b;
     --highlight: #ffe873;
@@ -26,9 +36,7 @@
 }
 
 html {
-    background-color: var(--paper);
-    background-image: radial-gradient(rgb(42 37 30 / 0.07) 0.7px, transparent 0.8px);
-    background-size: 14px 14px;
+    background: var(--paper);
 }
 
 body {
@@ -38,8 +46,9 @@ body {
     padding: 2.5rem 1.5rem 4rem;
     color: var(--ink);
     font-family: "OpenMono", ui-monospace, monospace;
-    font-size: 16px;
+    font-size: clamp(12px, 1.25vw + 8px, 16px);
     line-height: 1.55;
+    overflow-wrap: anywhere;
 }
 
 ::selection {
@@ -65,16 +74,37 @@ body {
     font-weight: 400;
 }
 
+.prompt-user,
+.prompt-host {
+    font-weight: 700;
+}
+
 .prompt-user {
     color: var(--user);
+}
+
+.prompt-at {
+    color: var(--punct);
 }
 
 .prompt-path {
     color: var(--string);
 }
 
+.inline-logo {
+    height: 1em;
+    width: auto;
+    margin-right: 0.25em;
+    vertical-align: -0.12em;
+}
+
+.company-link {
+    display: inline-block;
+    white-space: nowrap;
+}
+
 .prompt-sym {
-    color: var(--tag);
+    color: #ce9178;
 }
 
 .filesize {
@@ -82,12 +112,33 @@ body {
     color: var(--punct);
 }
 
-.filesize + .prompt {
+.filesize + .prompt,
+.timeline-feed + .prompt {
     margin-top: 1.5rem;
 }
 
-.terminal-feed {
+.terminal-feed,
+.timeline-feed {
     margin-top: 0.25rem;
+}
+
+.timeline-row {
+    display: grid;
+    grid-template-columns: 10ch 27ch minmax(0, 1fr);
+    gap: 1ch;
+    align-items: baseline;
+}
+
+.timeline-years {
+    color: var(--string);
+}
+
+.timeline-company {
+    white-space: nowrap;
+}
+
+.timeline-role {
+    color: var(--punct);
 }
 
 .repo-entry + .repo-entry {
@@ -119,6 +170,7 @@ body {
 }
 
 .commit-msg {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -129,12 +181,32 @@ body {
 }
 
 .dels {
-    color: var(--tag);
+    color: var(--accent);
 }
 
 .term-error {
     margin: 0;
-    color: var(--tag);
+    color: var(--accent);
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 1.5rem 1rem 3rem;
+    }
+
+    .commit-list li {
+        grid-template-columns: 7ch minmax(0, 1fr) auto auto;
+        gap: 0.75ch;
+    }
+
+    .timeline-row {
+        grid-template-columns: 9ch minmax(0, 1fr);
+        gap: 0 1ch;
+    }
+
+    .timeline-role {
+        grid-column: 2;
+    }
 }
 
 a {
@@ -152,7 +224,7 @@ a:hover,
 a:focus-visible {
     background: var(--highlight);
     color: #111;
-    outline: 1px dashed var(--tag);
+    outline: 1px dashed var(--accent);
     outline-offset: 2px;
 }
 

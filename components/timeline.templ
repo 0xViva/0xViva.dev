@@ -1,0 +1,30 @@
+package components
+
+type TimelineEntry struct {
+	Years   string
+	Company string
+	Role    string
+	Logo    string
+}
+
+var Timeline = []TimelineEntry{
+	{Years: "2026–", Company: "Teknologipunktet", Role: "Developer and Technician", Logo: "/assets/svg/teknologipunktet-logo.svg"},
+	{Years: "2026–", Company: "Datacenter (NDA)", Role: "Data center maintenance worker", Logo: "/assets/svg/companies/datacenter.svg"},
+	{Years: "2025–2026", Company: "Sauter Norge", Role: "Project assistant (Programming)", Logo: "/assets/svg/companies/sauter.svg"},
+	{Years: "2025", Company: "Eviny Fiber", Role: "Delivery coordinator", Logo: "/assets/svg/companies/eviny.svg"},
+	{Years: "2022–2024", Company: "Bergen Fiber", Role: "Delivery coordinator", Logo: "/assets/svg/companies/bergen-fiber.png"},
+	{Years: "2021", Company: "Conserv", Role: "Technician", Logo: "/assets/svg/companies/conserv.svg"},
+	{Years: "2018–2021", Company: "Relacom / OneCo Networks", Role: "Telecom technician", Logo: "/assets/svg/companies/oneco.png"},
+}
+
+templ TerminalTimeline() {
+	<div class="timeline-feed">
+		for _, entry := range Timeline {
+			<div class="timeline-row">
+				<span class="timeline-years">{ entry.Years }</span>
+				<span class="timeline-company"><img src={ entry.Logo } alt="" aria-hidden="true" class="inline-logo"/>{ entry.Company }</span>
+				<span class="timeline-role">{ entry.Role }</span>
+			</div>
+		}
+	</div>
+}

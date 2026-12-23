@@ -32,11 +32,7 @@ templ TerminalCommits(repos []GitHubRepo) {
 								if i < 3 {
 									<li>
 										<a class="sha" href={ templ.SafeURL(commit.HTMLURL) } target="_blank" rel="noopener noreferrer">{ ui.ShortSHA(commit.SHA) }</a>
-										if isPrivate {
-											<span class="commit-msg" title={ commit.Message }>private commit</span>
-										} else {
-											<span class="commit-msg" title={ commit.Message }>{ ui.CommitMessage(commit.Message) }</span>
-										}
+										<span class="commit-msg" title={ commit.Message }>{ ui.CommitMessage(commit.Message) }</span>
 										<span class="adds">+{ strconv.Itoa(commit.Additions) }</span>
 										<span class="dels">-{ strconv.Itoa(commit.Deletions) }</span>
 									</li>

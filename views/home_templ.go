@@ -64,14 +64,14 @@ func Home(title string, name string, cssVersion string, htmlSize string) templ.C
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</span>Hi, I am August Justinus Gran and this is my website.<span class=\"punct\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</span>Hey! I am August Justinus Gran, an enthusiastic amateur who likes to code.<span class=\"punct\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var5 string
 			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs("</")
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 5, Col: 180}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 5, Col: 201}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 			if templ_7745c5c3_Err != nil {
@@ -84,7 +84,7 @@ func Home(title string, name string, cssVersion string, htmlSize string) templ.C
 			var templ_7745c5c3_Var6 string
 			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinStringErrs(">")
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 5, Col: 241}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 5, Col: 262}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
 			if templ_7745c5c3_Err != nil {
@@ -116,14 +116,14 @@ func Home(title string, name string, cssVersion string, htmlSize string) templ.C
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</span>I like to build software that is small in size and runs really fast on all kinds of hardware, locally and in the cloud.</p><p>I've enjoyed C#, Python, Rust, Go, TypeScript and Java. Programming and computers is just loads of fun!</p><p>I care about my tools and working efficiently with keyboards on modern terminals. Performance matters, always.</p><p>Currently working on software for Norwegian IT companies and myself. Trying to build software products and relations in my own company at <a href=\"https://teknologipunktet.no/\" target=\"_blank\" rel=\"noopener noreferrer\">teknologipunktet.no</a><span class=\"punct\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</span>I like to build software that is small in size and runs really fast on all kinds of hardware, locally and in the cloud.</p><p>I have a few years of experience with the likes of C#, Python, Rust, Go, and TypeScript, plus some Java. Later, after completing my education in Telecommunications and Information Technology, I figured out that making and building cool, fast computer programs is a lot of fun and very enjoyable in addition to being a technician by trade.</p><p>I care about my tools and working efficiently with keyboards in modern terminals. Performance matters, always.</p><p>Currently working on software for Norwegian IT companies and myself. Trying to build software products and relations in my own company at <a class=\"company-link\" href=\"https://teknologipunktet.no/\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"/assets/svg/teknologipunktet-logo.svg\" alt=\"\" aria-hidden=\"true\" class=\"inline-logo\">teknologipunktet.no</a><span class=\"punct\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var9 string
 			templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs("</")
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 9, Col: 273}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 9, Col: 390}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
 			if templ_7745c5c3_Err != nil {
@@ -136,7 +136,7 @@ func Home(title string, name string, cssVersion string, htmlSize string) templ.C
 			var templ_7745c5c3_Var10 string
 			templ_7745c5c3_Var10, templ_7745c5c3_Err = templ.JoinStringErrs(">")
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 9, Col: 333}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/home.templ`, Line: 9, Col: 450}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var10))
 			if templ_7745c5c3_Err != nil {

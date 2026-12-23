@@ -124,14 +124,7 @@ templ RepoCard(repo GitHubRepo, index int) {
 									target="_blank"
 									rel="noopener noreferrer"
 								>{ ui.ShortSHA(commit.SHA) }</a>
-								if isPrivate {
-									<span>
-										<img src="/assets/svg/locked.svg" alt="" aria-hidden="true"/>
-										<span>private commit</span>
-									</span>
-								} else {
-									<span title={ commit.Message }>{ ui.CommitMessage(commit.Message) }</span>
-								}
+								<span title={ commit.Message }>{ ui.CommitMessage(commit.Message) }</span>
 								<span>+{ strconv.Itoa(commit.Additions) }</span>
 								<span>-{ strconv.Itoa(commit.Deletions) }</span>
 							</li>
