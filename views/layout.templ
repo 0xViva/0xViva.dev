@@ -32,9 +32,9 @@ templ Layout(title string, name string, cssVersion string, htmlSize string) {
 			<div>{ "\u00a0\u00a0" }@components.Tag("</body>")</div>
 			<div>@components.Tag("</html>")</div>
 			<div class="filesize">{ htmlSize }</div>
-			<p class="prompt"><span class="prompt-user">ajg@0xviva.dev</span><span class="prompt-path">:~</span><span class="prompt-sym">$</span> cat commits.html</p>
+			<p class="prompt"><span class="prompt-user">ajg@0xviva.dev</span><span class="prompt-path">:~</span><span class="prompt-sym">$</span> gh search commits --author 0xViva --limit 9</p>
 			<div id="commits" class="terminal-output" hx-get="/commits.html" hx-trigger="load" hx-target="#commits" hx-swap="innerHTML">
-				<p class="muted">reading commits.html...</p>
+				<p class="muted">searching commits...</p>
 			</div>
 		</body>
 	</html>
